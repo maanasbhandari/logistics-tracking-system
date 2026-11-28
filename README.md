@@ -9,7 +9,7 @@
 | Sl. No. | Team Member Name | USN / Register Number | Role / Contribution |
 | :---: | :--- | :--- | :--- |
 | **1** | **Maanas Bhandari** | `1BM25AD030` | Full Stack Architecture & Integration |
-| **2** | *[Team Member 2 - Click Edit to Add Name]* | `[Enter USN]` | *[Add contribution]* |
+| **2** | **Gagan pervaje** | `1BM25AD015` | Frontend and UI development(Angular) |
 | **3** | *[Team Member 3 - Click Edit to Add Name]* | `[Enter USN]` | *[Add contribution]* |
 | **4** | *[Team Member 4 - Click Edit to Add Name]* | `[Enter USN]` | *[Add contribution]* |
 
