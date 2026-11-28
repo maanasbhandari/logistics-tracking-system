@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Report - Logistics Shipment and Delivery Tracking System - Team ALEPH(4)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+      line-height: 1.6;
+    }
+    .report-container {
+      max-width: 1080px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 50px 60px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .report-header {
+      border-bottom: 3px solid #0f4c81;
+      padding-bottom: 25px;
+      margin-bottom: 35px;
+    }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f4c81;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-top: 40px;
+      margin-bottom: 20px;
+    }
+    .screenshot-card {
+      margin: 25px 0 35px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+    .screenshot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .screenshot-caption {
+      background: #f1f5f9;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      color: #475569;
+      font-weight: 500;
+      border-top: 1px solid #cbd5e1;
+    }
+    table th {
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+    .badge-pass {
+      background-color: #dcfce7;
+      color: #15803d;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+    @media print {
+      body { background: white; }
+      .report-container { box-shadow: none; padding: 0; margin: 0; max-width: 100%; }
+      .screenshot-card { page-break-inside: avoid; }
+      .section-title { page-break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="report-container">
+
+  <!-- Header -->
+  <div class="report-header">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <div class="d-flex gap-2 align-items-center mb-2">
+          <span class="badge bg-primary text-uppercase">Domain: Logistics / Transportation</span>
+          <span class="badge bg-warning text-dark fw-bold">Team: ALEPH(4)</span>
+        </div>
+        <h1 class="fw-bold text-dark mb-1">11. Logistics Shipment and Delivery Tracking System</h1>
+        <p class="text-muted mb-0">L&amp;T Construction &bull; Full Stack Web Development Laboratory Submission Report</p>
+      </div>
+      <div class="text-end">
+        <i class="fa-solid fa-truck-fast text-primary display-5"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Student and Project Details -->
+  <h2 class="section-title"><i class="fa-solid fa-address-card me-2"></i> 1. Student and Project Details</h2>
+  <table class="table table-bordered align-middle">
+    <tbody>
+      <tr>
+        <th style="width: 32%;">Group / Team / Batch Name</th>
+        <td class="fw-bold text-primary">ALEPH(4)</td>
+      </tr>
+      <tr>
+        <th>Team Members &amp; Register Numbers (USN)</th>
+        <td>
+          <div class="row g-2">
+            <div class="col-md-6">1. <strong>GAGAN PERVAJE</strong> &mdash; <code>1BM25AD015</code></div>
+            <div class="col-md-6">2. <strong>NAYAN SARDA</strong> &mdash; <code>1BM25AD034</code></div>
+            <div class="col-md-6">3. <strong>BODDEPALLI SAI SUDARSHAN</strong> &mdash; <code>1BM25AD010</code></div>
+            <div class="col-md-6">4. <strong>MAANAS BHANDARI</strong> &mdash; <code>1BM25AD030</code></div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th>Project Title</th>
+        <td><strong>11. Logistics Shipment and Delivery Tracking System</strong></td>
+      </tr>
+      <tr>
+        <th>Course / Lab / Batch</th>
+        <td>Full Stack Web Development Laboratory (Angular + Spring Boot + MySQL)</td>
+      </tr>
+      <tr>
+        <th>Submission Date</th>
+        <td>27-11-2026</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 2. Problem Statement and Proposed Solution -->
+  <h2 class="section-title"><i class="fa-solid fa-circle-question me-2"></i> 2. Problem Statement and Proposed Solution</h2>
+  <div class="card p-3 mb-3 bg-light border-0">
+    <h6 class="fw-bold text-dark mb-2">Problem Statement:</h6>
+    <p class="mb-0">
+      Logistics coordinators need to track consignments, customers, delivery addresses, drivers, and shipment milestones. Spreadsheet-based tracking makes it difficult to identify delayed deliveries and provide accurate status updates in real-time.
+    </p>
+  </div>
+  <div class="card p-3 mb-4 bg-light border-0">
+    <h6 class="fw-bold text-dark mb-2">Proposed Solution:</h6>
+    <p class="mb-0">
+      Develop a shipment operations application to register customers, drivers, delivery hubs, shipments, and shipment tracking events. Staff can create a shipment, assign a driver and hub, record pickup/in-transit/out-for-delivery/delivered events, and view shipment history. Excludes GPS tracking, route optimisation, customer SMS, and security as per specifications.
+    </p>
+  </div>
+  <ul>
+    <li><strong>Project Objective &amp; Scope:</strong> Provide operational shipment tracking with event history and status reporting across <strong>exactly five persistent entities</strong> (Customer, Driver, Hub, Shipment, TrackingEvent). Destination address fields are stored directly on the Shipment entity to prevent table bloating.</li>
+    <li><strong>Target Users:</strong> Dispatch coordinators, hub operators, delivery supervisors, and customer service executives.</li>
+    <li><strong>Core Modules:</strong> Customer and driver master management, Hub directory, Shipment creation and assignment, Milestone status event recorder, and Delayed/Overdue shipment dashboard.</li>
+    <li><strong>Expected Outcome:</strong> A working Angular application communicating via HTTP REST APIs with a Spring Boot backend, persisting normalized relational data in MySQL InnoDB tables.</li>
+  </ul>
+
+  <!-- 3. Webpage Design & Frontend Implementation -->
+  <h2 class="section-title"><i class="fa-solid fa-desktop me-2"></i> 3. Webpage Design and Frontend Implementation</h2>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Angular / UI Area</th>
+        <th>Implementation Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="fw-semibold">Dashboard</td>
+        <td>Displays status counts, delayed/overdue shipment alerts, and recent consignments from Spring Boot APIs.</td>
+      </tr>
+      <tr>
+        <td class="fw-semibold">Master Data Pages</td>
+        <td>Provides list, instant search, add, edit, and dependency-validated delete actions for Customers, Drivers, and Hubs.</td>
+      </tr>
+      <tr>
+        <td class="fw-semibold">Transaction Pages</td>
+        <td>Workflow forms for Shipment Creation/Assignment and a dedicated <strong>Tracking Timeline Page</strong> with visual 5-stage progress stepper.</td>
+      </tr>
+      <tr>
+        <td class="fw-semibold">Angular Services</td>
+        <td>Centralised <code>ApiService</code> utilizing <code>HttpClient</code>, exposing typed methods for all 5 entities with RxJS <code>catchError</code>.</td>
+      </tr>
+      <tr>
+        <td class="fw-semibold">Forms and Validation</td>
+        <td>Applied required, length, format, positive numeric weight, and date validation (expected date must not precede created date).</td>
+      </tr>
+      <tr>
+        <td class="fw-semibold">Styling and Navigation</td>
+        <td>Modern CSS + Bootstrap 5.3 + FontAwesome 6 icons with Angular Router client-side routing.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 4. Entities, Tables and CRUD Operations -->
+  <h2 class="section-title"><i class="fa-solid fa-database me-2"></i> 4. Entities, Tables and CRUD Operations</h2>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Entity / Table</th>
+        <th>Fields (PK / FK shown)</th>
+        <th>Purpose and Relationship</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="fw-bold">Customer</td>
+        <td><code>customerId</code> (PK), <code>customerCode</code>, <code>name</code>, <code>phone</code>, <code>email</code>, <code>customerType</code></td>
+        <td>A customer can create many shipments (1-to-Many with Shipment).</td>
+      </tr>
+      <tr>
+        <td class="fw-bold">Driver</td>
+        <td><code>driverId</code> (PK), <code>driverCode</code>, <code>fullName</code>, <code>phone</code>, <code>licenceNumber</code>, <code>availabilityStatus</code></td>
+        <td>A driver can be assigned to multiple shipments over time (1-to-Many with Shipment).</td>
+      </tr>
+      <tr>
+        <td class="fw-bold">Hub</td>
+        <td><code>hubId</code> (PK), <code>hubCode</code>, <code>hubName</code>, <code>city</code>, <code>address</code>, <code>contactNumber</code></td>
+        <td>A regional hub handles incoming and outgoing consignments (1-to-Many).</td>
+      </tr>
+      <tr>
+        <td class="fw-bold">Shipment</td>
+        <td><code>shipmentId</code> (PK), <code>trackingNumber</code>, <code>customerId</code> (FK), <code>driverId</code> (FK nullable), <code>originHubId</code> (FK), <code>destinationAddress</code>, <code>destinationCity</code>, <code>createdDate</code>, <code>expectedDeliveryDate</code>, <code>shipmentStatus</code>, <code>weight</code></td>
+        <td>Core transaction entity. Belongs to one Customer, has an Origin Hub and an optional assigned Driver. Address stored directly on table.</td>
+      </tr>
+      <tr>
+        <td class="fw-bold">TrackingEvent</td>
+        <td><code>eventId</code> (PK), <code>shipmentId</code> (FK), <code>eventDateTime</code>, <code>eventStatus</code>, <code>hubId</code> (FK nullable), <code>remarks</code>, <code>updatedBy</code></td>
+        <td>One shipment has many chronological tracking events (1-to-Many with TrackingEvent). Append-only audit trail.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 5. Frontend, Backend, Database and Connectivity -->
+  <h2 class="section-title"><i class="fa-solid fa-network-wired me-2"></i> 5. Frontend, Backend, Database and Connectivity</h2>
+  <p>The system utilizes an asynchronous REST architecture over HTTP on port 8080. The Angular application running on port 4200 makes CORS-enabled requests to Spring Boot controllers, which interact with MySQL via Spring Data JPA.</p>
+  <ul>
+    <li><code>GET/POST/PUT/DELETE /api/customers</code> - Full CRUD for customer master data.</li>
+    <li><code>GET/POST/PUT/DELETE /api/drivers</code> - Fleet driver records and availability status.</li>
+    <li><code>GET/POST/PUT/DELETE /api/hubs</code> - Regional delivery hubs and facilities.</li>
+    <li><code>GET/POST/PUT/DELETE /api/shipments</code> - Shipment registration, updates, and delete guard.</li>
+    <li><code>GET /api/shipments/overdue</code> - Overdue consignments past expected delivery date.</li>
+    <li><code>GET /api/shipments/{trackingNumber}/timeline</code> - Chronological milestone history for stepper view.</li>
+    <li><code>POST /api/tracking-events</code> - Appends milestone event and automatically synchronizes shipment status.</li>
+    <li><code>GET /api/dashboard/stats</code> - Aggregated operational metrics for dashboard KPI cards.</li>
+  </ul>
+
+  <!-- 6. Back-end Server -->
+  <h2 class="section-title"><i class="fa-solid fa-server me-2"></i> 6. Back-end Server</h2>
+  <p>The backend is built with <strong>Spring Boot 3.2.5</strong> and Java 17 using Maven. Business validation rules, status synchronization logic, and exception handling are encapsulated in the service layer (<code>ShipmentService</code>, <code>TrackingEventService</code>). Persistent storage across restarts is provided by MySQL 8 with InnoDB engine.</p>
+
+  <!-- 7. Screenshots: Step-by-Step Evidence -->
+  <h2 class="section-title"><i class="fa-solid fa-camera me-2"></i> 7. Screenshots: Step-by-Step Evidence</h2>
+
+  <!-- Screenshot 1 -->
+  <div class="screenshot-card">
+    <img src="screenshots/screenshot1_project_setup.png" alt="Screenshot 1 - Project Setup">
+    <div class="screenshot-caption">
+      <strong>Screenshot 1 – Project Setup:</strong> Shows Angular and Spring Boot project structure, key packages, <code>pom.xml</code>, <code>package.json</code>, and active server execution logs in terminal.
+    </div>
+  </div>
+
+  <!-- Screenshot 2 -->
+  <div class="screenshot-card">
+    <img src="screenshots/screenshot2_dashboard.png" alt="Screenshot 2 - Home/Dashboard">
+    <div class="screenshot-caption">
+      <strong>Screenshot 2 – Home / Dashboard:</strong> Shows operational dashboard with summary KPI cards, critical Overdue Shipments alert table, and recent dispatches.
+    </div>
+  </div>
+
+  <!-- Screenshot 3 -->
+  <div class="screenshot-card">
+    <img src="screenshots/screenshot3_create_shipment.png" alt="Screenshot 3 - Create Shipment">
+    <div class="screenshot-caption">
+      <strong>Screenshot 3 – Create Operation:</strong> Demonstrates valid consignment registration with Customer, Hub, and Driver assignment, auto-generating tracking barcode <code>TRK-2026-9999</code>.
+    </div>
+  </div>
+
+  <!-- Screenshot 4 -->
+  <div class="screenshot-card">
+    <img src="screenshots/screenshot4_list_and_search.png" alt="Screenshot 4 - Read/List & Timeline">
+    <div class="screenshot-caption">
+      <strong>Screenshot 4 – Read / List &amp; Tracking Timeline:</strong> Shows searchable records and the detailed tracking timeline page (<code>/tracking/TRK-2026-9001</code>) with the visual milestone progress stepper.
+    </div>
+  </div>
+
+  <!-- Screenshot 5 -->
+  <div class="screenshot-card">
+    <img src="screenshots/screenshot5_update_record.png" alt="Screenshot 5 - Update Operation">
+    <div class="screenshot-caption">
+      <strong>Screenshot 5 – Update Operation:</strong> Demonstrates modifying an existing consignment (<code>TRK-2026-9002</code>), changing destination address and driver assignment, and persisting changes.
+    </div>
+  </div>
+
+  <!-- Screenshot 6 -->
+  <div class="screenshot-card">
+    <img src="screenshots/screenshot6_delete_and_validation.png" alt="Screenshot 6 - Delete and Validation">
+    <div class="screenshot-caption">
+      <strong>Screenshot 6 – Delete / Status &amp; Business Rule Validation:</strong> Shows rejection of deletion attempt on <code>TRK-2026-9001</code> due to existing milestone history, alongside permitted deletion of draft record.
+    </div>
+  </div>
+
+  <!-- Screenshot 7 -->
+  <div class="screenshot-card">
+    <img src="screenshots/screenshot7_postman_api.png" alt="Screenshot 7 - Postman API">
+    <div class="screenshot-caption">
+      <strong>Screenshot 7 – API / Backend (Postman Evidence):</strong> Shows Postman collection executing <code>GET /api/shipments/{trk}/timeline</code> (200 OK) and rejecting duplicate tracking number (400 Bad Request).
+    </div>
+  </div>
+
+  <!-- Screenshot 8 -->
+  <div class="screenshot-card">
+    <img src="screenshots/screenshot8_mysql_database.png" alt="Screenshot 8 - MySQL Database">
+    <div class="screenshot-caption">
+      <strong>Screenshot 8 – Database (MySQL Evidence):</strong> Shows MySQL Workbench schema inspection for <code>logistics_tracking_db</code>, query output from <code>shipment</code> table, and foreign key verification.
+    </div>
+  </div>
+
+  <!-- 8. Source Code and GitHub Link -->
+  <h2 class="section-title"><i class="fa-solid fa-code-branch me-2"></i> 8. Source Code and GitHub Link</h2>
+  <div class="card p-3 bg-light border-0 mb-4">
+    <p class="mb-1"><strong>Local Source Code Path:</strong> <code>C:\Users\MAANASBHANDARI\OneDrive\Desktop\l&t project</code></p>
+    <p class="mb-0"><strong>GitHub Repository:</strong> <code>https://github.com/maanasbhandari/logistics-tracking-system</code></p>
+  </div>
+
+  <!-- 9. Testing and Results -->
+  <h2 class="section-title"><i class="fa-solid fa-vial-circle-check me-2"></i> 9. Testing and Results</h2>
+  <table class="table table-bordered align-middle">
+    <thead>
+      <tr>
+        <th>Test Case</th>
+        <th>Steps / Input</th>
+        <th>Expected Result</th>
+        <th>Actual Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="fw-semibold">Create / Read</td>
+        <td>Create consignment via form/API and load list/timeline.</td>
+        <td>Record persists in MySQL and is displayed in UI table and timeline.</td>
+        <td><span class="badge-pass"><i class="fa-solid fa-check me-1"></i> Pass</span></td>
+      </tr>
+      <tr>
+        <td class="fw-semibold">Update</td>
+        <td>Modify destination address and driver assignment for <code>TRK-2026-9002</code>.</td>
+        <td>Updated values persist in MySQL and reflect across page refreshes.</td>
+        <td><span class="badge-pass"><i class="fa-solid fa-check me-1"></i> Pass</span></td>
+      </tr>
+      <tr>
+        <td class="fw-semibold">Delete / Status</td>
+        <td>Attempt delete on active shipment <code>TRK-2026-9001</code> with tracking history.</td>
+        <td>Operation rejected with HTTP 400; audit history preserved; draft record deletion allowed.</td>
+        <td><span class="badge-pass"><i class="fa-solid fa-check me-1"></i> Pass</span></td>
+      </tr>
+      <tr>
+        <td class="fw-semibold">Invalid Input</td>
+        <td>Submit empty required fields or negative weight via form/API.</td>
+        <td>Validation error returned; no invalid row inserted in database.</td>
+        <td><span class="badge-pass"><i class="fa-solid fa-check me-1"></i> Pass</span></td>
+      </tr>
+      <tr>
+        <td class="fw-semibold">Business Rule</td>
+        <td>Append <code>DELIVERED</code> tracking event to in-transit shipment.</td>
+        <td>Shipment status synchronized to <code>DELIVERED</code>; assigned driver freed up.</td>
+        <td><span class="badge-pass"><i class="fa-solid fa-check me-1"></i> Pass</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 10. Final Submission Checklist -->
+  <h2 class="section-title"><i class="fa-solid fa-list-check me-2"></i> 10. Final Submission Checklist</h2>
+  <div class="row g-2">
+    <div class="col-md-6"><i class="fa-solid fa-square-check text-success me-2"></i> Problems, objective, target users, and workflow explained.</div>
+    <div class="col-md-6"><i class="fa-solid fa-square-check text-success me-2"></i> Angular UI uses components, routing, forms, and HttpClient.</div>
+    <div class="col-md-6"><i class="fa-solid fa-square-check text-success me-2"></i> Spring Boot backend uses controller, service, and repository.</div>
+    <div class="col-md-6"><i class="fa-solid fa-square-check text-success me-2"></i> MySQL schema, PK/FK relationships, and ER diagram included.</div>
+    <div class="col-md-6"><i class="fa-solid fa-square-check text-success me-2"></i> Full CRUD implemented for the 5 entities with status rules.</div>
+    <div class="col-md-6"><i class="fa-solid fa-square-check text-success me-2"></i> REST APIs tested using Postman and integrated with Angular.</div>
+  </div>
+
+  <div class="text-center text-muted small mt-5 pt-4 border-top">
+    Logistics Shipment and Delivery Tracking System &bull; L&amp;T Construction &bull; Team ALEPH(4) &bull; Academic Project Submission &bull; 2026
+  </div>
+
+</div>
+
+</body>
+</html>

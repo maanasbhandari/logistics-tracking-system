@@ -1,0 +1,452 @@
+{
+  "info": {
+    "_postman_id": "a983b74e-5e21-4f18-b210-9081a28cb011",
+    "name": "Logistics Shipment and Delivery Tracking System API",
+    "description": "Complete REST API collection for L&T Logistics Tracking System. Includes CRUD for all 5 entities, timeline queries, dashboard stats, and business validation rule verification tests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Dashboard",
+      "item": [
+        {
+          "name": "GET Dashboard Operational Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard", "stats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Customers",
+      "item": [
+        {
+          "name": "GET All Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/customers",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers"]
+            }
+          }
+        },
+        {
+          "name": "GET Customer by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/customers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers", "1"]
+            }
+          }
+        },
+        {
+          "name": "POST Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerCode\": \"CUST-9901\",\n  \"name\": \"Tata Steel Supply Logistics\",\n  \"phone\": \"+91 99887 11223\",\n  \"email\": \"tata.logistics@tatasteel.com\",\n  \"customerType\": \"ENTERPRISE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/customers",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers"]
+            }
+          }
+        },
+        {
+          "name": "PUT Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerCode\": \"CUST-9901\",\n  \"name\": \"Tata Steel Global Supply\",\n  \"phone\": \"+91 99887 99999\",\n  \"email\": \"global.logistics@tatasteel.com\",\n  \"customerType\": \"ENTERPRISE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/customers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers", "1"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Customer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/customers/5",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers", "5"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Drivers",
+      "item": [
+        {
+          "name": "GET All Drivers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/drivers",
+              "host": ["{{baseUrl}}"],
+              "path": ["drivers"]
+            }
+          }
+        },
+        {
+          "name": "GET Available Drivers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/drivers?availability=AVAILABLE",
+              "host": ["{{baseUrl}}"],
+              "path": ["drivers"],
+              "query": [
+                {
+                  "key": "availability",
+                  "value": "AVAILABLE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Create Driver",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driverCode\": \"DRV-801\",\n  \"fullName\": \"Harish Gowda\",\n  \"phone\": \"+91 97410 44556\",\n  \"licenceNumber\": \"KA05-2022-0089123\",\n  \"availabilityStatus\": \"AVAILABLE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/drivers",
+              "host": ["{{baseUrl}}"],
+              "path": ["drivers"]
+            }
+          }
+        },
+        {
+          "name": "PUT Update Driver",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driverCode\": \"DRV-201\",\n  \"fullName\": \"Ramesh Kumar\",\n  \"phone\": \"+91 91234 56780\",\n  \"licenceNumber\": \"KA04-2018-0045892\",\n  \"availabilityStatus\": \"ON_DUTY\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/drivers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["drivers", "1"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Driver",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/drivers/4",
+              "host": ["{{baseUrl}}"],
+              "path": ["drivers", "4"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Hubs",
+      "item": [
+        {
+          "name": "GET All Hubs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hubs",
+              "host": ["{{baseUrl}}"],
+              "path": ["hubs"]
+            }
+          }
+        },
+        {
+          "name": "POST Create Delivery Hub",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hubCode\": \"HUB-PUN-01\",\n  \"hubName\": \"Pune Chakan Industrial Hub\",\n  \"city\": \"Pune\",\n  \"address\": \"MIDC Industrial Area, Phase 2, Chakan\",\n  \"contactNumber\": \"+91 20 2712 9001\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/hubs",
+              "host": ["{{baseUrl}}"],
+              "path": ["hubs"]
+            }
+          }
+        },
+        {
+          "name": "PUT Update Hub",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hubCode\": \"HUB-BLR-01\",\n  \"hubName\": \"Bengaluru Central Mega Facility\",\n  \"city\": \"Bengaluru\",\n  \"address\": \"Plot 45-A, Peenya Industrial Area 2nd Phase\",\n  \"contactNumber\": \"+91 80 2839 9999\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/hubs/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["hubs", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Shipments & Timeline",
+      "item": [
+        {
+          "name": "GET All Shipments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/shipments",
+              "host": ["{{baseUrl}}"],
+              "path": ["shipments"]
+            }
+          }
+        },
+        {
+          "name": "GET Overdue Shipments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/shipments/overdue",
+              "host": ["{{baseUrl}}"],
+              "path": ["shipments", "overdue"]
+            }
+          }
+        },
+        {
+          "name": "GET Shipment Timeline by Tracking Number",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/shipments/TRK-2026-9001/timeline",
+              "host": ["{{baseUrl}}"],
+              "path": ["shipments", "TRK-2026-9001", "timeline"]
+            }
+          }
+        },
+        {
+          "name": "POST Create Shipment (Success)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trackingNumber\": \"TRK-2026-9999\",\n  \"customerId\": 1,\n  \"originHubId\": 1,\n  \"driverId\": 2,\n  \"destinationAddress\": \"Cyber Gateway Block D, Hitec City\",\n  \"destinationCity\": \"Hyderabad\",\n  \"expectedDeliveryDate\": \"2026-12-05T18:00:00\",\n  \"weight\": 25.40\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/shipments",
+              "host": ["{{baseUrl}}"],
+              "path": ["shipments"]
+            }
+          }
+        },
+        {
+          "name": "POST Create Shipment - Reject Duplicate Tracking Number (Validation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trackingNumber\": \"TRK-2026-9001\",\n  \"customerId\": 1,\n  \"originHubId\": 1,\n  \"destinationAddress\": \"Duplicate Test St\",\n  \"destinationCity\": \"Mumbai\",\n  \"expectedDeliveryDate\": \"2026-12-10T18:00:00\",\n  \"weight\": 10.0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/shipments",
+              "host": ["{{baseUrl}}"],
+              "path": ["shipments"]
+            }
+          }
+        },
+        {
+          "name": "POST Create Shipment - Reject Invalid Past Expected Date (Validation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trackingNumber\": \"TRK-2026-8888\",\n  \"customerId\": 1,\n  \"originHubId\": 1,\n  \"destinationAddress\": \"Date Test St\",\n  \"destinationCity\": \"Delhi\",\n  \"expectedDeliveryDate\": \"2020-01-01T10:00:00\",\n  \"weight\": 5.0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/shipments",
+              "host": ["{{baseUrl}}"],
+              "path": ["shipments"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Shipment - Blocked if Tracking History Exists (Business Rule)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/shipments/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["shipments", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Tracking Events",
+      "item": [
+        {
+          "name": "GET All Tracking Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tracking-events",
+              "host": ["{{baseUrl}}"],
+              "path": ["tracking-events"]
+            }
+          }
+        },
+        {
+          "name": "POST Record Tracking Milestone Event (Synchronizes Shipment)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shipmentId\": 2,\n  \"eventStatus\": \"ARRIVED_AT_HUB\",\n  \"hubId\": 3,\n  \"remarks\": \"Container docked at Delhi North fulfillment center bay 6\",\n  \"updatedBy\": \"Supervisor_Kapoor\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tracking-events",
+              "host": ["{{baseUrl}}"],
+              "path": ["tracking-events"]
+            }
+          }
+        },
+        {
+          "name": "PUT Correct Tracking Event (With Remarks)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"remarks\": \"Correction: Docked at Bay 7 instead of Bay 6 per shift log review.\",\n  \"updatedBy\": \"Chief_Supervisor\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tracking-events/9",
+              "host": ["{{baseUrl}}"],
+              "path": ["tracking-events", "9"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Tracking Event - Prohibited (Audit Integrity)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tracking-events/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["tracking-events", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

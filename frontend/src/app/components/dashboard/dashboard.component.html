@@ -1,0 +1,221 @@
+<div class="row align-items-center mb-4">
+  <div class="col-md-8">
+    <h3 class="fw-bold mb-1 text-dark">
+      <i class="fa-solid fa-gauge-high text-primary me-2"></i> Logistics Operations Dashboard
+    </h3>
+    <p class="text-muted mb-0">Real-time consignment milestones, dispatch statistics, and overdue delivery tracking.</p>
+  </div>
+  <div class="col-md-4 text-md-end mt-3 mt-md-0">
+    <a routerLink="/shipments" class="btn btn-primary me-2">
+      <i class="fa-solid fa-plus-circle me-1"></i> New Shipment
+    </a>
+    <button (click)="loadDashboardData()" class="btn btn-outline-secondary" title="Refresh metrics">
+      <i class="fa-solid fa-rotate-right"></i>
+    </button>
+  </div>
+</div>
+
+<!-- Connection / Error Alert -->
+<div *ngIf="errorMessage" class="alert alert-warning alert-dismissible fade show" role="alert">
+  <i class="fa-solid fa-triangle-exclamation me-2"></i>
+  <strong>Notice:</strong> {{ errorMessage }}
+</div>
+
+<!-- KPI Summary Cards -->
+<div class="row g-3 mb-4" *ngIf="stats">
+  <div class="col-xl-3 col-md-6">
+    <div class="kpi-card shadow-sm d-flex align-items-center justify-content-between">
+      <div>
+        <div class="text-muted small fw-semibold text-uppercase">Total Consignments</div>
+        <div class="fs-2 fw-bold text-dark mt-1">{{ stats.totalShipments }}</div>
+        <div class="small text-muted mt-1"><i class="fa-solid fa-box text-primary me-1"></i> All Registered</div>
+      </div>
+      <div class="kpi-icon-bubble bg-primary bg-opacity-10 text-primary">
+        <i class="fa-solid fa-boxes-stacked"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3 col-md-6">
+    <div class="kpi-card shadow-sm d-flex align-items-center justify-content-between" style="border-left-color: #f77f00;">
+      <div>
+        <div class="text-muted small fw-semibold text-uppercase">In-Transit</div>
+        <div class="fs-2 fw-bold text-dark mt-1">{{ stats.inTransitCount }}</div>
+        <div class="small text-muted mt-1"><i class="fa-solid fa-truck-moving text-warning me-1"></i> Moving between hubs</div>
+      </div>
+      <div class="kpi-icon-bubble bg-warning bg-opacity-10 text-warning">
+        <i class="fa-solid fa-truck-fast"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3 col-md-6">
+    <div class="kpi-card kpi-success shadow-sm d-flex align-items-center justify-content-between">
+      <div>
+        <div class="text-muted small fw-semibold text-uppercase">Delivered</div>
+        <div class="fs-2 fw-bold text-success mt-1">{{ stats.deliveredCount }}</div>
+        <div class="small text-muted mt-1"><i class="fa-solid fa-circle-check text-success me-1"></i> Successfully completed</div>
+      </div>
+      <div class="kpi-icon-bubble bg-success bg-opacity-10 text-success">
+        <i class="fa-solid fa-clipboard-check"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3 col-md-6">
+    <div class="kpi-card kpi-danger shadow-sm d-flex align-items-center justify-content-between">
+      <div>
+        <div class="text-muted small fw-semibold text-uppercase">Overdue / Delayed</div>
+        <div class="fs-2 fw-bold text-danger mt-1">{{ stats.delayedCount }}</div>
+        <div class="small text-danger fw-semibold mt-1"><i class="fa-solid fa-triangle-exclamation me-1"></i> Immediate action required</div>
+      </div>
+      <div class="kpi-icon-bubble bg-danger bg-opacity-10 text-danger">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Secondary Statistics Row: Master Directory Counts -->
+<div class="row g-3 mb-4" *ngIf="stats">
+  <div class="col-md-4">
+    <div class="card p-3 shadow-sm border-0 d-flex flex-row align-items-center">
+      <div class="rounded-circle p-3 bg-info bg-opacity-10 text-info me-3">
+        <i class="fa-solid fa-building-user fs-4"></i>
+      </div>
+      <div>
+        <h6 class="text-muted mb-1 small text-uppercase">Registered Customers</h6>
+        <h4 class="mb-0 fw-bold">{{ stats.totalCustomers }}</h4>
+        <a routerLink="/customers" class="small text-decoration-none">View directory &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 shadow-sm border-0 d-flex flex-row align-items-center">
+      <div class="rounded-circle p-3 bg-secondary bg-opacity-10 text-secondary me-3">
+        <i class="fa-solid fa-id-card-clip fs-4"></i>
+      </div>
+      <div>
+        <h6 class="text-muted mb-1 small text-uppercase">Active Drivers</h6>
+        <h4 class="mb-0 fw-bold">{{ stats.totalDrivers }} <span class="text-success fs-6 fw-normal">({{ stats.availableDrivers }} Available)</span></h4>
+        <a routerLink="/drivers" class="small text-decoration-none">Manage drivers &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 shadow-sm border-0 d-flex flex-row align-items-center">
+      <div class="rounded-circle p-3 bg-primary bg-opacity-10 text-primary me-3">
+        <i class="fa-solid fa-warehouse fs-4"></i>
+      </div>
+      <div>
+        <h6 class="text-muted mb-1 small text-uppercase">Operating Delivery Hubs</h6>
+        <h4 class="mb-0 fw-bold">{{ stats.totalHubs }}</h4>
+        <a routerLink="/hubs" class="small text-decoration-none">View network hubs &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Overdue Shipments Warning Table -->
+<div class="card mb-4 border-danger shadow-sm" *ngIf="overdueShipments.length > 0">
+  <div class="card-header bg-danger bg-opacity-10 text-danger d-flex align-items-center justify-content-between">
+    <span class="fw-bold">
+      <i class="fa-solid fa-triangle-exclamation me-2"></i> Overdue Shipments (Past Expected Delivery Date)
+    </span>
+    <span class="badge bg-danger rounded-pill">{{ overdueShipments.length }} Critical</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Tracking #</th>
+          <th>Customer</th>
+          <th>Destination</th>
+          <th>Expected Date</th>
+          <th>Status</th>
+          <th>Assigned Driver</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of overdueShipments" class="table-danger border-bottom">
+          <td class="fw-bold">
+            <a [routerLink]="['/tracking', s.trackingNumber]" class="text-danger text-decoration-none">
+              {{ s.trackingNumber }}
+            </a>
+          </td>
+          <td>{{ s.customer?.name }}</td>
+          <td>{{ s.destinationCity }}</td>
+          <td class="text-danger fw-semibold">{{ s.expectedDeliveryDate | date:'mediumDate' }}</td>
+          <td>
+            <span class="badge-status badge-status-delayed">DELAYED</span>
+          </td>
+          <td>{{ s.driver ? s.driver.fullName : 'Unassigned' }}</td>
+          <td>
+            <a [routerLink]="['/tracking', s.trackingNumber]" class="btn btn-sm btn-outline-danger">
+              <i class="fa-solid fa-location-arrow me-1"></i> Update Milestone
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Recent Shipments Table -->
+<div class="card shadow-sm border-0">
+  <div class="card-header bg-white d-flex align-items-center justify-content-between py-3">
+    <h5 class="mb-0 fw-bold text-dark">
+      <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i> Recent Shipments
+    </h5>
+    <a routerLink="/shipments" class="btn btn-sm btn-outline-primary">
+      View All Shipments &rarr;
+    </a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Tracking Number</th>
+          <th>Customer</th>
+          <th>Origin Hub</th>
+          <th>Destination</th>
+          <th>Expected Delivery</th>
+          <th>Status</th>
+          <th>Weight</th>
+          <th class="text-end pe-4">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of recentShipments">
+          <td class="fw-bold">
+            <a [routerLink]="['/tracking', s.trackingNumber]" class="text-primary text-decoration-none">
+              {{ s.trackingNumber }}
+            </a>
+          </td>
+          <td>{{ s.customer?.name }}</td>
+          <td>{{ s.originHub?.hubName }}</td>
+          <td>{{ s.destinationCity }}</td>
+          <td>{{ s.expectedDeliveryDate | date:'mediumDate' }}</td>
+          <td>
+            <span class="badge-status" [ngClass]="getStatusBadgeClass(s.shipmentStatus)">
+              {{ s.shipmentStatus }}
+            </span>
+          </td>
+          <td>{{ s.weight }} kg</td>
+          <td class="text-end pe-4">
+            <a [routerLink]="['/tracking', s.trackingNumber]" class="btn btn-sm btn-outline-primary me-1" title="View Timeline">
+              <i class="fa-solid fa-timeline"></i>
+            </a>
+          </td>
+        </tr>
+        <tr *ngIf="recentShipments.length === 0">
+          <td colspan="8" class="text-center py-4 text-muted">
+            <i class="fa-solid fa-box-open fs-3 d-block mb-2"></i>
+            No shipment records found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

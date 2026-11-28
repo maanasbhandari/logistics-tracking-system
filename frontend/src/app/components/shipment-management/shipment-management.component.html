@@ -1,0 +1,222 @@
+<div class="row align-items-center mb-4">
+  <div class="col-md-8">
+    <h3 class="fw-bold mb-1 text-dark">
+      <i class="fa-solid fa-boxes-stacked text-primary me-2"></i> Shipment Registration & Operations
+    </h3>
+    <p class="text-muted mb-0">Create consignments, assign transit hubs and drivers, monitor current status and milestones.</p>
+  </div>
+  <div class="col-md-4 text-md-end mt-3 mt-md-0">
+    <button class="btn btn-primary" (click)="openCreateModal()">
+      <i class="fa-solid fa-plus-circle me-1"></i> Create New Shipment
+    </button>
+  </div>
+</div>
+
+<!-- Alerts -->
+<div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+  <i class="fa-solid fa-circle-check me-2"></i> {{ successMessage }}
+  <button type="button" class="btn-close" (click)="clearAlerts()"></button>
+</div>
+<div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+  <i class="fa-solid fa-triangle-exclamation me-2"></i> <strong>Rule Notice:</strong> {{ errorMessage }}
+  <button type="button" class="btn-close" (click)="clearAlerts()"></button>
+</div>
+
+<!-- Filter Bar -->
+<div class="card shadow-sm border-0 mb-4 p-3">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0">
+          <i class="fa-solid fa-magnifying-glass text-muted"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control border-start-0"
+          placeholder="Filter by tracking #, customer name, destination city..."
+          [(ngModel)]="searchTerm"
+          (input)="applyFilters()">
+      </div>
+    </div>
+    <div class="col-md-3">
+      <select class="form-select" [(ngModel)]="statusFilter" (change)="applyFilters()">
+        <option value="ALL">All Statuses</option>
+        <option value="CREATED">Created</option>
+        <option value="PICKED_UP">Picked Up</option>
+        <option value="IN_TRANSIT">In Transit</option>
+        <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
+        <option value="DELIVERED">Delivered</option>
+        <option value="DELAYED">Delayed</option>
+        <option value="CANCELLED">Cancelled</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select class="form-select" [(ngModel)]="cityFilter" (change)="applyFilters()">
+        <option value="ALL">All Destination Cities</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Bengaluru">Bengaluru</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Chennai">Chennai</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- Shipments Table -->
+<div class="card shadow-sm border-0">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Tracking #</th>
+          <th>Customer</th>
+          <th>Origin Hub</th>
+          <th>Destination</th>
+          <th>Assigned Driver</th>
+          <th>Expected Date</th>
+          <th>Status</th>
+          <th>Weight</th>
+          <th class="text-end pe-4">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of filteredShipments">
+          <td class="fw-bold">
+            <a [routerLink]="['/tracking', s.trackingNumber]" class="text-primary text-decoration-none" title="View Milestones">
+              <i class="fa-solid fa-barcode me-1 small"></i> {{ s.trackingNumber }}
+            </a>
+          </td>
+          <td>{{ s.customer?.name }}</td>
+          <td><span class="badge bg-light text-dark border">{{ s.originHub?.city }}</span></td>
+          <td>{{ s.destinationCity }}</td>
+          <td>
+            <span *ngIf="s.driver" class="text-dark">
+              <i class="fa-solid fa-user-check text-success me-1"></i> {{ s.driver.fullName }}
+            </span>
+            <span *ngIf="!s.driver" class="badge bg-secondary bg-opacity-25 text-secondary">Unassigned</span>
+          </td>
+          <td>{{ s.expectedDeliveryDate | date:'mediumDate' }}</td>
+          <td>
+            <span class="badge-status" [ngClass]="getStatusBadgeClass(s.shipmentStatus)">
+              {{ s.shipmentStatus }}
+            </span>
+          </td>
+          <td>{{ s.weight }} kg</td>
+          <td class="text-end pe-4">
+            <a [routerLink]="['/tracking', s.trackingNumber]" class="btn btn-sm btn-outline-primary me-1" title="View Tracking Timeline">
+              <i class="fa-solid fa-timeline"></i> Timeline
+            </a>
+            <button class="btn btn-sm btn-outline-secondary me-1" (click)="openEditModal(s)" title="Edit Shipment Details">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="deleteShipment(s.shipmentId)" title="Delete (Blocked if tracking history exists)">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredShipments.length === 0">
+          <td colspan="9" class="text-center py-5 text-muted">
+            <i class="fa-solid fa-box-open fs-2 d-block mb-2"></i>
+            No shipments found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Create / Edit Shipment Modal -->
+<div class="modal fade show d-block" tabindex="-1" *ngIf="showModal" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold">
+          <i class="fa-solid fa-box me-2"></i> {{ isEditing ? 'Edit Consignment Details' : 'Register New Consignment' }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+      <form (ngSubmit)="saveShipment()">
+        <div class="modal-body p-4">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Tracking Number *</label>
+              <input type="text" class="form-control" [(ngModel)]="formData.trackingNumber" name="trackingNumber" required [readonly]="isEditing">
+              <small class="text-muted">Auto-generated unique business barcode identifier.</small>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Customer (Sender) *</label>
+              <select class="form-select" [(ngModel)]="formData.customerId" name="customerId" required>
+                <option *ngFor="let c of customers" [value]="c.customerId">
+                  {{ c.customerCode }} - {{ c.name }} ({{ c.customerType }})
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Origin Hub *</label>
+              <select class="form-select" [(ngModel)]="formData.originHubId" name="originHubId" required>
+                <option *ngFor="let h of hubs" [value]="h.hubId">
+                  {{ h.hubCode }} - {{ h.hubName }} ({{ h.city }})
+                </option>
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Assigned Driver (Optional)</label>
+              <select class="form-select" [(ngModel)]="formData.driverId" name="driverId">
+                <option [ngValue]="null">-- Select Driver or Leave Unassigned --</option>
+                <option *ngFor="let d of drivers" [value]="d.driverId">
+                  {{ d.driverCode }} - {{ d.fullName }} ({{ d.availabilityStatus }})
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-8 mb-3">
+              <label class="form-label fw-semibold">Destination Address *</label>
+              <input type="text" class="form-control" [(ngModel)]="formData.destinationAddress" name="destinationAddress" required placeholder="Street address, building, industrial park...">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label fw-semibold">Destination City *</label>
+              <input type="text" class="form-control" [(ngModel)]="formData.destinationCity" name="destinationCity" required placeholder="e.g. Mumbai">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Expected Delivery Date & Time *</label>
+              <input type="datetime-local" class="form-control" [(ngModel)]="formData.expectedDeliveryDate" name="expectedDeliveryDate" required>
+              <small class="text-muted">Must be after creation date.</small>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Cargo Weight (kg) *</label>
+              <input type="number" step="0.1" class="form-control" [(ngModel)]="formData.weight" name="weight" required min="0.1">
+            </div>
+          </div>
+
+          <div class="mb-3" *ngIf="isEditing">
+            <label class="form-label fw-semibold">Shipment Status</label>
+            <select class="form-select" [(ngModel)]="formData.shipmentStatus" name="shipmentStatus">
+              <option value="CREATED">Created</option>
+              <option value="PICKED_UP">Picked Up</option>
+              <option value="IN_TRANSIT">In Transit</option>
+              <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
+              <option value="DELIVERED">Delivered</option>
+              <option value="DELAYED">Delayed</option>
+              <option value="CANCELLED">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary fw-semibold">
+            <i class="fa-solid fa-floppy-disk me-1"></i> {{ isEditing ? 'Update Shipment' : 'Register Shipment' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,150 @@
+<div class="row align-items-center mb-4">
+  <div class="col-md-8">
+    <h3 class="fw-bold mb-1 text-dark">
+      <i class="fa-solid fa-id-card-clip text-primary me-2"></i> Driver Master Directory
+    </h3>
+    <p class="text-muted mb-0">Manage fleet operators, delivery personnel, licence credentials, and duty availability.</p>
+  </div>
+  <div class="col-md-4 text-md-end mt-3 mt-md-0">
+    <button class="btn btn-primary" (click)="openCreateModal()">
+      <i class="fa-solid fa-user-plus me-1"></i> Register New Driver
+    </button>
+  </div>
+</div>
+
+<!-- Alerts -->
+<div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+  <i class="fa-solid fa-circle-check me-2"></i> {{ successMessage }}
+  <button type="button" class="btn-close" (click)="clearAlerts()"></button>
+</div>
+<div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+  <i class="fa-solid fa-triangle-exclamation me-2"></i> {{ errorMessage }}
+  <button type="button" class="btn-close" (click)="clearAlerts()"></button>
+</div>
+
+<!-- Filters -->
+<div class="card shadow-sm border-0 mb-4 p-3">
+  <div class="row g-3">
+    <div class="col-md-8">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0">
+          <i class="fa-solid fa-magnifying-glass text-muted"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control border-start-0"
+          placeholder="Search by driver name, code, or licence number..."
+          [(ngModel)]="searchTerm"
+          (input)="applyFilter()">
+      </div>
+    </div>
+    <div class="col-md-4">
+      <select class="form-select" [(ngModel)]="statusFilter" (change)="applyFilter()">
+        <option value="ALL">All Availability Statuses</option>
+        <option value="AVAILABLE">Available for Dispatch</option>
+        <option value="ON_DUTY">Currently On Duty</option>
+        <option value="OFF_DUTY">Off Duty</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- Driver Table -->
+<div class="card shadow-sm border-0">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Driver Code</th>
+          <th>Full Name</th>
+          <th>Phone Number</th>
+          <th>Commercial Licence #</th>
+          <th>Duty Status</th>
+          <th class="text-end pe-4">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of filteredDrivers">
+          <td class="fw-bold text-primary">{{ d.driverCode }}</td>
+          <td class="fw-semibold">{{ d.fullName }}</td>
+          <td><i class="fa-solid fa-phone small text-muted me-1"></i> {{ d.phone }}</td>
+          <td><code>{{ d.licenceNumber }}</code></td>
+          <td>
+            <span class="badge bg-success" *ngIf="d.availabilityStatus === 'AVAILABLE'">
+              <i class="fa-solid fa-circle-check me-1"></i> AVAILABLE
+            </span>
+            <span class="badge bg-warning text-dark" *ngIf="d.availabilityStatus === 'ON_DUTY'">
+              <i class="fa-solid fa-truck-fast me-1"></i> ON DUTY
+            </span>
+            <span class="badge bg-secondary" *ngIf="d.availabilityStatus === 'OFF_DUTY'">
+              <i class="fa-solid fa-power-off me-1"></i> OFF DUTY
+            </span>
+          </td>
+          <td class="text-end pe-4">
+            <button class="btn btn-sm btn-outline-secondary me-1" (click)="openEditModal(d)" title="Edit Driver">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="deleteDriver(d.driverId)" title="Delete Driver">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredDrivers.length === 0">
+          <td colspan="6" class="text-center py-4 text-muted">
+            No drivers found matching criteria.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade show d-block" tabindex="-1" *ngIf="showModal" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold">
+          <i class="fa-solid fa-id-card me-2"></i> {{ isEditing ? 'Edit Driver Information' : 'Register New Driver' }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+      <form (ngSubmit)="saveDriver()">
+        <div class="modal-body p-4">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Driver Code *</label>
+            <input type="text" class="form-control" [(ngModel)]="formData.driverCode" name="driverCode" required [readonly]="isEditing">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Full Name *</label>
+            <input type="text" class="form-control" [(ngModel)]="formData.fullName" name="fullName" required placeholder="e.g. Ramesh Kumar">
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Phone Number *</label>
+              <input type="text" class="form-control" [(ngModel)]="formData.phone" name="phone" required placeholder="+91 91234 56780">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Availability *</label>
+              <select class="form-select" [(ngModel)]="formData.availabilityStatus" name="availabilityStatus">
+                <option value="AVAILABLE">Available</option>
+                <option value="ON_DUTY">On Duty</option>
+                <option value="OFF_DUTY">Off Duty</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Commercial Licence Number *</label>
+            <input type="text" class="form-control" [(ngModel)]="formData.licenceNumber" name="licenceNumber" required placeholder="e.g. KA04-2018-0045892">
+          </div>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary fw-semibold">
+            <i class="fa-solid fa-floppy-disk me-1"></i> {{ isEditing ? 'Update Driver' : 'Save Driver' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
