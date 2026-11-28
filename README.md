@@ -4,6 +4,17 @@
 
 ---
 
+## 👥 Team Information — ALEPH(4)
+
+| Sl. No. | Team Member Name | USN / Register Number | Role / Contribution |
+| :---: | :--- | :--- | :--- |
+| **1** | **Maanas Bhandari** | `1BM25AD030` | Full Stack Architecture & Integration |
+| **2** | *[Team Member 2 - Click Edit to Add Name]* | `[Enter USN]` | *[Add contribution]* |
+| **3** | *[Team Member 3 - Click Edit to Add Name]* | `[Enter USN]` | *[Add contribution]* |
+| **4** | *[Team Member 4 - Click Edit to Add Name]* | `[Enter USN]` | *[Add contribution]* |
+
+---
+
 ## 1. Project Overview
 The **Logistics Shipment and Delivery Tracking System** is an enterprise-grade operational tracking portal developed for dispatch coordinators, hub operators, delivery supervisors, and customer service executives. It replaces prone-to-error spreadsheet tracking with a centralised web platform that manages customers, fleet drivers, regional delivery hubs, and consignments with real-time milestone event tracking and overdue delivery alerts.
 
