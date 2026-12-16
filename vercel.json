@@ -5,7 +5,7 @@
   "outputDirectory": "frontend/dist/logistics-tracking-frontend/browser",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]

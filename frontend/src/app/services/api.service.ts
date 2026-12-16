@@ -23,7 +23,9 @@ export class ApiService {
   constructor(private http: HttpClient) {}
 
   private isStaticDeployment(err: HttpErrorResponse): boolean {
-    return window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' && (err.status === 0 || err.status === 404);
+    const isRemote = window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1';
+    const isParsingHtml = err.status === 200 || (err.message && err.message.includes('Http failure during parsing'));
+    return isRemote && (err.status === 0 || err.status === 404 || isParsingHtml);
   }
 
   private readonly seedCustomers: Customer[] = [
