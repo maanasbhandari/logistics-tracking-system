@@ -10,7 +10,7 @@
 | :---: | :--- | :--- | :--- |
 | **1** | **Maanas Bhandari** | `1BM25AD030` | Full Stack Architecture & Integration |
 | **2** | **Gagan pervaje** | `1BM25AD015` | Frontend and UI development(Angular) |
-| **3** | **Boddepalli Sai Sudarshan** | `1BM25AD015` | web portal design & Frontend implementation |
+| **3** | **Boddepalli Sai Sudarshan** | `1BM25AD010` | web portal design & Frontend implementation |
 | **4** | **Nayan Sarda** | `1BM25AD034` | Backend Integration and API testing |
 
 ---
