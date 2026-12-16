@@ -182,3 +182,28 @@ l&t project/
 2. **Audit Integrity (Delete Guard):** Shipments with tracking history cannot be deleted. Any attempt returns HTTP 400 with an explicit explanation.
 3. **Date Validation:** Expected delivery date cannot be before the shipment's creation date.
 4. **Unique Identifiers:** Enforces unique constraints on `trackingNumber`, `licenceNumber`, `customerCode`, and `hubCode`.
+
+---
+
+## 7. DVZ Analytics — Data Visualization Using Pandas (8 Graphs)
+
+Both the **Angular Frontend (`/analytics`)** and the dedicated **Python Pandas Module (`dvz_analytics/`)** provide **8 analytical visualizations** with operational explanations:
+
+1. **Pie Chart** — Shipment Lifecycle Status Share (`DELIVERED`, `IN_TRANSIT`, `OUT_FOR_DELIVERY`, `DELAYED`, `CREATED`).
+2. **Bar Chart** — Total Consignments Dispatched per Origin Hub (`HUB-BLR-01`, `HUB-BOM-01`, etc.).
+3. **Line Chart** — Daily Dispatch Volume & Average Cargo Weight Trend Over Time.
+4. **Histogram (+ KDE)** — Cargo Weight (kg) Frequency Distribution with Mean & Median markers.
+5. **Violin Plot** — Cargo Weight Density & Quartiles across Customer Segments (`ENTERPRISE`, `CORPORATE`, `RETAIL`).
+6. **Box Plot** — Transit Duration (Hours) Spread & Outliers by Shipment Status.
+7. **Stacked Bar Chart** — Destination City Consignment Load by Delivery Status.
+8. **Scatter Plot** — Cargo Weight (kg) vs. Transit Duration (Hours), highlighting Overdue Risk.
+
+See [`dvz_analytics/README.md`](dvz_analytics/README.md) and [`dvz_analytics/logistics_dvz_analysis.py`](dvz_analytics/logistics_dvz_analysis.py) for the full Pandas implementation and generated charts in `dvz_analytics/outputs/`.
+
+---
+
+## 8. Deployment (Docker & Cloud)
+
+The repository is deployment-ready out of the box:
+* **One-command Docker deployment:** Run `docker compose up --build -d` (starts MySQL 8, Spring Boot API, and Angular Nginx frontend).
+* **Cloud deployment (Render / Railway / Vercel):** See [`DEPLOYMENT.md`](DEPLOYMENT.md) for step-by-step instructions.

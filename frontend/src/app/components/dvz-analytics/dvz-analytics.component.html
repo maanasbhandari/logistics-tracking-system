@@ -1,0 +1,144 @@
+<div class="row align-items-center mb-4">
+  <div class="col-md-7">
+    <h3 class="fw-bold mb-1 text-dark">
+      <i class="fa-solid fa-chart-pie text-primary me-2"></i> DVZ Analytics &amp; Data Visualization Suite
+    </h3>
+    <p class="text-muted mb-0">
+      8 interactive operational visualizations powered by Plotly.js &amp; mirrored in Python Pandas (<code>dvz_analytics/</code>).
+    </p>
+  </div>
+  <div class="col-md-5 text-md-end mt-3 mt-md-0">
+    <div class="btn-group btn-group-sm" role="group">
+      <button type="button" class="btn" [ngClass]="dataMode === 'full' ? 'btn-primary' : 'btn-outline-primary'" (click)="switchMode('full')">
+        Full Dataset ({{ totalDisplayed }} rows)
+      </button>
+      <button type="button" class="btn" [ngClass]="dataMode === 'live' ? 'btn-primary' : 'btn-outline-primary'" [disabled]="!backendConnected || liveCount === 0" (click)="switchMode('live')">
+        Live MySQL Only ({{ liveCount }})
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Row 1: Pie & Bar -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-bold text-primary">
+        1. Pie Chart — Shipment Lifecycle Status Share
+      </div>
+      <div class="card-body">
+        <div id="chartPie"></div>
+        <p class="small text-muted mb-0 mt-2">
+          <strong>Explanation:</strong> Equivalent to <code>df['shipment_status'].value_counts().plot.pie()</code>. Displays the proportional breakdown of consignments across lifecycle stages.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-bold text-primary">
+        2. Bar Chart — Total Consignments by Origin Hub
+      </div>
+      <div class="card-body">
+        <div id="chartBar"></div>
+        <p class="small text-muted mb-0 mt-2">
+          <strong>Explanation:</strong> Equivalent to <code>df.groupby('origin_hub').size().plot.bar()</code>. Compares dispatch load across regional sorting hubs to spot capacity bottlenecks.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 2: Line & Histogram -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-bold text-primary">
+        3. Line Chart — Daily Dispatch Volume Trend
+      </div>
+      <div class="card-body">
+        <div id="chartLine"></div>
+        <p class="small text-muted mb-0 mt-2">
+          <strong>Explanation:</strong> Equivalent to <code>df.groupby('created_date').size().plot.line()</code>. Tracks day-over-day booking volume spikes and operational demand.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-bold text-primary">
+        4. Histogram — Cargo Weight (kg) Frequency Distribution
+      </div>
+      <div class="card-body">
+        <div id="chartHist"></div>
+        <p class="small text-muted mb-0 mt-2">
+          <strong>Explanation:</strong> Equivalent to <code>df['weight_kg'].plot.hist(bins=12)</code>. Reveals right-skewed freight weights between light retail parcels and heavy enterprise cargo.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 3: Violin & Box -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-bold text-primary">
+        5. Violin Plot — Weight Density by Customer Segment
+      </div>
+      <div class="card-body">
+        <div id="chartViolin"></div>
+        <p class="small text-muted mb-0 mt-2">
+          <strong>Explanation:</strong> Combines boxplot quartiles with KDE probability density across <code>ENTERPRISE</code>, <code>CORPORATE</code>, and <code>RETAIL</code> customer segments.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-bold text-primary">
+        6. Box Plot — Transit Duration (Hours) by Status
+      </div>
+      <div class="card-body">
+        <div id="chartBox"></div>
+        <p class="small text-muted mb-0 mt-2">
+          <strong>Explanation:</strong> Equivalent to <code>df.boxplot(column='transit_hours', by='shipment_status')</code>. Highlights median transit time, IQR, and delayed outliers.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 4: Stacked Bar & Scatter -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-bold text-primary">
+        7. Stacked Bar Chart — Destination City Status Breakdown
+      </div>
+      <div class="card-body">
+        <div id="chartStackedBar"></div>
+        <p class="small text-muted mb-0 mt-2">
+          <strong>Explanation:</strong> Equivalent to <code>pd.crosstab(df['destination_city'], df['shipment_status']).plot.bar(stacked=True)</code>. Identifies destination corridors with delayed backlogs.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-bold text-primary">
+        8. Scatter Plot — Cargo Weight vs. Transit Hours (Overdue Risk)
+      </div>
+      <div class="card-body">
+        <div id="chartScatter"></div>
+        <p class="small text-muted mb-0 mt-2">
+          <strong>Explanation:</strong> Equivalent to <code>df.plot.scatter(x='weight_kg', y='transit_hours')</code>. Separates normal deliveries from high-duration overdue shipments.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -14,7 +14,11 @@ import { DashboardStats } from '../models/dashboard.model';
 })
 export class ApiService {
 
-  private readonly baseUrl = 'http://localhost:8080/api';
+  private readonly baseUrl: string =
+    (window as any).__API_BASE_URL__ ||
+    (window.location.hostname === 'localhost' && window.location.port === '4200'
+      ? 'http://localhost:8080/api'
+      : '/api');
 
   constructor(private http: HttpClient) {}
 

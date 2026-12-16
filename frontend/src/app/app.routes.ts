@@ -5,10 +5,12 @@ import { TrackingTimelineComponent } from './components/tracking-timeline/tracki
 import { CustomerManagementComponent } from './components/customer-management/customer-management.component';
 import { DriverManagementComponent } from './components/driver-management/driver-management.component';
 import { HubManagementComponent } from './components/hub-management/hub-management.component';
+import { DvzAnalyticsComponent } from './components/dvz-analytics/dvz-analytics.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: 'dashboard', component: DashboardComponent },
+  { path: 'analytics', component: DvzAnalyticsComponent },
   { path: 'shipments', component: ShipmentManagementComponent },
   { path: 'tracking/:trackingNumber', component: TrackingTimelineComponent },
   { path: 'customers', component: CustomerManagementComponent },
