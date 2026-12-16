@@ -42,11 +42,17 @@ Once containers are healthy:
    * `SPRING_DATASOURCE_PASSWORD`: `<YOUR_DB_PASSWORD>`
 4. Copy the live backend URL (e.g., `https://logistics-api.onrender.com`).
 
-### 3. Deploy Angular Frontend (`frontend/`) on Vercel or Netlify
-1. Connect this GitHub repository and set **Root Directory** to `frontend`.
-2. Build Command: `npm run build`
-3. Output Directory: `dist/logistics-tracking-frontend/browser`
-4. In `frontend/src/index.html`, add `<script>window.__API_BASE_URL__ = 'https://logistics-api.onrender.com/api';</script>` before `</head>`, or configure a Vercel rewrite from `/api/:path*` to `https://logistics-api.onrender.com/api/:path*`.
+### 3. Deploy Angular Frontend (`frontend/`) on Vercel
+> **Important for Teammates/Collaborators:** Vercel does not allow importing someone else's personal GitHub repository directly even if you are a Collaborator. Either **Fork** this repository to your own GitHub account first, or have the repo owner import it on Vercel.
+
+1. Click **Fork** at the top-right of `https://github.com/maanasbhandari/logistics-tracking-system` (to copy it to your own GitHub account).
+2. On [Vercel](https://vercel.com/new), import **your forked repository**.
+3. Set **Root Directory** to `frontend` (click **Edit** next to Root Directory and select `frontend`).
+4. **Framework Preset:** `Angular`
+5. **Build Command:** `npm run build`
+6. **Output Directory:** `dist/logistics-tracking-frontend/browser`
+7. Click **Deploy**! (`frontend/vercel.json` is already included so Angular routing works without 404 errors.)
+8. *(Optional)* To connect a live Spring Boot backend on Render, add `<script>window.__API_BASE_URL__ = 'https://your-backend.onrender.com/api';</script>` inside `frontend/src/index.html`.
 
 ---
 
