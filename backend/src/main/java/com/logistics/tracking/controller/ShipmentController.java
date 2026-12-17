@@ -16,7 +16,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/shipments")
-@CrossOrigin(origins = "*")
+@CrossOrigin(originPatterns = "*")
 public class ShipmentController {
 
     private final ShipmentService shipmentService;

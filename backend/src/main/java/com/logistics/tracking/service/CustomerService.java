@@ -59,7 +59,7 @@ public class CustomerService {
 
     public void deleteCustomer(Long id) {
         Customer customer = getCustomerById(id);
-        long activeShipments = shipmentRepository.findByCustomerId(id).size();
+        long activeShipments = shipmentRepository.findByCustomerCustomerId(id).size();
         if (activeShipments > 0) {
             throw new BusinessRuleException("Cannot delete customer. " + activeShipments + " linked shipments exist.");
         }

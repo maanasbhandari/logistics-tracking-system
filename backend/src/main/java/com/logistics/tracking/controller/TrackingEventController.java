@@ -14,7 +14,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/tracking-events")
-@CrossOrigin(origins = "*")
+@CrossOrigin(originPatterns = "*")
 public class TrackingEventController {
 
     private final TrackingEventService trackingEventService;

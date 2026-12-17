@@ -14,7 +14,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/drivers")
-@CrossOrigin(origins = "*")
+@CrossOrigin(originPatterns = "*")
 public class DriverController {
 
     private final DriverService driverService;

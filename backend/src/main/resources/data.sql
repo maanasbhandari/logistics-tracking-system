@@ -18,7 +18,7 @@ INSERT INTO customer (customer_id, customer_code, name, phone, email, customer_t
 -- -----------------------------------------------------------------------------
 -- 2. INSERT DRIVERS
 -- -----------------------------------------------------------------------------
-INSERT INTO driver (driver_id, driver_code, full_name, phone, licenceNumber, availability_status) VALUES
+INSERT INTO driver (driver_id, driver_code, full_name, phone, licence_number, availability_status) VALUES
 (1, 'DRV-201', 'Ramesh Kumar', '+91 91234 56780', 'KA04-2018-0045892', 'ON_DUTY'),
 (2, 'DRV-202', 'Suresh Gowda', '+91 91234 56781', 'KA01-2019-0098451', 'AVAILABLE'),
 (3, 'DRV-203', 'Vikram Singh', '+91 91234 56782', 'MH12-2020-0033145', 'AVAILABLE'),

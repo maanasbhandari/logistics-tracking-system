@@ -17,5 +17,7 @@ services:
         value: org.h2.Driver
       - key: SPRING_JPA_DIALECT
         value: org.hibernate.dialect.H2Dialect
+      - key: SPRING_JPA_HIBERNATE_DDL_AUTO
+        value: update
       - key: SPRING_SQL_INIT_MODE
-        value: always
+        value: never

@@ -30,7 +30,7 @@ public interface ShipmentRepository extends JpaRepository<Shipment, Long> {
     @Query("SELECT COUNT(s) FROM Shipment s WHERE s.expectedDeliveryDate < :now AND s.shipmentStatus NOT IN ('DELIVERED', 'CANCELLED')")
     long countOverdueShipments(@Param("now") LocalDateTime now);
 
-    List<Shipment> findByCustomerId(Long customerId);
+    List<Shipment> findByCustomerCustomerId(Long customerId);
 
-    List<Shipment> findByDriverId(Long driverId);
+    List<Shipment> findByDriverDriverId(Long driverId);
 }

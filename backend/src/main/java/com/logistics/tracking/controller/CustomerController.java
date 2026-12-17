@@ -14,7 +14,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/customers")
-@CrossOrigin(origins = "*")
+@CrossOrigin(originPatterns = "*")
 public class CustomerController {
 
     private final CustomerService customerService;

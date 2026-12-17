@@ -67,7 +67,7 @@ public class DriverService {
 
     public void deleteDriver(Long id) {
         Driver driver = getDriverById(id);
-        long activeAssignments = shipmentRepository.findByDriverId(id).stream()
+        long activeAssignments = shipmentRepository.findByDriverDriverId(id).stream()
                 .filter(s -> !"DELIVERED".equals(s.getShipmentStatus()) && !"CANCELLED".equals(s.getShipmentStatus()))
                 .count();
         if (activeAssignments > 0) {

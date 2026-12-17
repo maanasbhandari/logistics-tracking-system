@@ -14,7 +14,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/hubs")
-@CrossOrigin(origins = "*")
+@CrossOrigin(originPatterns = "*")
 public class HubController {
 
     private final HubService hubService;

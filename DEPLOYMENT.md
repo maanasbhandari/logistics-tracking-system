@@ -33,26 +33,40 @@ Once containers are healthy:
 3. Copy the JDBC URL, Username, and Password.
 
 ### 2. Deploy Spring Boot Backend (`backend/`) on Render or Railway
-1. Connect this GitHub repository and set **Root Directory** to `backend`.
-2. Choose **Docker** runtime (uses `backend/Dockerfile` automatically).
-3. Set Environment Variables:
+1. Connect this GitHub repository and either use the included `render.yaml` Blueprint (zero-config Docker + H2 auto-seeded via `DataInitializer`) or create a Web Service with **Root Directory** set to `backend` and **Docker** runtime.
+2. For external MySQL instead of H2, set Environment Variables:
    * `PORT`: `8080`
    * `SPRING_DATASOURCE_URL`: `jdbc:mysql://<HOST>:<PORT>/<DB_NAME>?useSSL=true&serverTimezone=UTC`
    * `SPRING_DATASOURCE_USERNAME`: `<YOUR_DB_USER>`
    * `SPRING_DATASOURCE_PASSWORD`: `<YOUR_DB_PASSWORD>`
-4. Copy the live backend URL (e.g., `https://logistics-api.onrender.com`).
+   * `SPRING_DATASOURCE_DRIVER_CLASS_NAME`: `com.mysql.cj.jdbc.Driver`
+   * `SPRING_JPA_DIALECT`: `org.hibernate.dialect.MySQLDialect`
+   * `SPRING_SQL_INIT_MODE`: `never`
+3. Copy the live backend URL (e.g., `https://logistics-tracking-backend.onrender.com`).
 
 ### 3. Deploy Angular Frontend (`frontend/`) on Vercel
-> **Important for Teammates/Collaborators:** Vercel does not allow importing someone else's personal GitHub repository directly even if you are a Collaborator. Either **Fork** this repository to your own GitHub account first, or have the repo owner import it on Vercel.
+> **Standalone Vercel Support:** When deployed on Vercel without a live backend URL, the Angular app automatically runs with a `localStorage`-persisted seed dataset so Dashboard KPIs, CRUD forms, Milestone Tracking, and DVZ Analytics all work with zero backend/database errors.
 
-1. Click **Fork** at the top-right of `https://github.com/maanasbhandari/logistics-tracking-system` (to copy it to your own GitHub account).
-2. On [Vercel](https://vercel.com/new), import **your forked repository**.
-3. Set **Root Directory** to `frontend` (click **Edit** next to Root Directory and select `frontend`).
-4. **Framework Preset:** `Angular`
-5. **Build Command:** `npm run build`
-6. **Output Directory:** `dist/logistics-tracking-frontend/browser`
-7. Click **Deploy**! (`frontend/vercel.json` is already included so Angular routing works without 404 errors.)
-8. *(Optional)* To connect a live Spring Boot backend on Render, add `<script>window.__API_BASE_URL__ = 'https://your-backend.onrender.com/api';</script>` inside `frontend/src/index.html`.
+1. Click **Fork** at the top-right of `https://github.com/maanasbhandari/logistics-tracking-system` (or import your own repo on [Vercel](https://vercel.com/new)).
+2. Keep **Root Directory** at repo root (`.`) to use root `vercel.json`, **or** set **Root Directory** to `frontend` to use `frontend/vercel.json`:
+   * **Framework Preset:** `Angular`
+   * **Build Command:** `npm run build` (when Root Directory is `frontend`)
+   * **Output Directory:** `dist/logistics-tracking-frontend/browser`
+3. Click **Deploy**!
+4. *(Optional)* To connect a live Spring Boot backend on Render, add `<script>window.__API_BASE_URL__ = 'https://your-backend.onrender.com/api';</script>` inside `frontend/src/index.html`.
+
+### 4. Localhost Quick Run (No MySQL Required)
+```bash
+# Terminal 1: Backend with built-in H2 database
+cd backend
+mvn spring-boot:run "-Dspring-boot.run.profiles=h2"
+
+# Terminal 2: Angular Frontend
+cd frontend
+npm install
+npm start
+```
+Open `http://localhost:4200`.
 
 ---
 
